@@ -37,24 +37,20 @@ export default function ContactPage() {
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || ''
 
     try {
+      const formData = new FormData()
+      formData.append('access_key', accessKey)
+      formData.append('subject', `[Portfolio] ${scopeLabel} — ${name.trim()}`)
+      formData.append('from_name', 'Zied Belghith Portfolio')
+      formData.append('name', name.trim())
+      formData.append('email', email.trim())
+      formData.append('replyto', email.trim())
+      formData.append('scope', scopeLabel)
+      formData.append('language', lang.toUpperCase())
+      formData.append('message', message.trim())
+
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `[Portfolio] ${scopeLabel} — ${name.trim()}`,
-          from_name: 'Zied Belghith Portfolio',
-          name: name.trim(),
-          email: email.trim(),
-          replyto: email.trim(),
-          scope: scopeLabel,
-          language: lang.toUpperCase(),
-          message: message.trim(),
-          botcheck: '',
-        }),
+        body: formData,
       })
       const data = await res.json()
       if (!res.ok || !data?.success) {
