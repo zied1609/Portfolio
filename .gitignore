@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+
+# Local QA & OS
+.qa/
+.DS_Store
+*.tsbuildinfo
+.env*.local

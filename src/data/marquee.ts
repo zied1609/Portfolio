@@ -1,0 +1,54 @@
+import manifest from './marquee-manifest.json'
+
+export interface MarqueeProject {
+  id: string
+  title: string
+  category: string
+  image: string
+  href: string
+  isInternal: boolean
+}
+
+const internalSlugMap: Record<string, { slug: string; category: string }> = {
+  'bonjour-sante': { slug: 'bonjour-sante', category: 'Web & AI Health' },
+  bloop360: { slug: 'bloop360', category: 'HR SaaS' },
+  otokee: { slug: 'otokee', category: 'Web Marketplace' },
+  'property-finder-website': { slug: 'property-finder', category: 'Web UX' },
+  'bein-connect-user-interface': { slug: 'bein-connect', category: 'Mobile OTT' },
+  'tod-user-interface': { slug: 'tod-ui-system', category: 'Design System' },
+  'tod-branding': { slug: 'tod-branding', category: 'Brand Identity' },
+  'job-search-platform': { slug: 'job-search-platform', category: 'SaaS Case Study' },
+  'bein-news-rebranding': { slug: 'bein-news-rebranding', category: 'Broadcast UI' },
+  'mobile-app-for-fast-food-restaurant': {
+    slug: 'restaurant-mobile-app',
+    category: 'Mobile App',
+  },
+  'bein-channel-identity': { slug: 'bein-brand-architecture', category: 'Channel Identity' },
+  'bein-branding-logotheque': { slug: 'bein-brand-architecture', category: 'Brand System' },
+}
+
+function inferCategory(id: string): string {
+  if (internalSlugMap[id]) return internalSlugMap[id].category
+  if (id.includes('fifa') || id.includes('afcon') || id.includes('on-air')) return 'Broadcast & Motion'
+  if (id.includes('bein') || id.includes('tod')) return 'Broadcast Campaign'
+  if (id.includes('coca-cola') || id.includes('fanta') || id.includes('mccafe')) return 'Global Campaign'
+  if (id.includes('orange')) return 'Telecom Campaign'
+  return 'Art Direction'
+}
+
+export const allMarqueeProjects: MarqueeProject[] = manifest.map((item) => {
+  const internal = internalSlugMap[item.id]
+  return {
+    id: item.id,
+    title: item.title,
+    category: inferCategory(item.id),
+    image: item.image,
+    href: internal ? `/work/${internal.slug}` : item.portfolioUrl,
+    isInternal: Boolean(internal),
+  }
+})
+
+// Split all 37 real portfolio works evenly across 2 opposite-scrolling rows,
+// mixing product/UX/brand/broadcast/campaigns visually on both rows for rich variety.
+export const marqueeRowOne: MarqueeProject[] = allMarqueeProjects.filter((_, idx) => idx % 2 === 0)
+export const marqueeRowTwo: MarqueeProject[] = allMarqueeProjects.filter((_, idx) => idx % 2 === 1)
