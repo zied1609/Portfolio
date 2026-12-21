@@ -12,7 +12,6 @@ import {
   type MarqueeProject,
 } from '@/data/marquee'
 import { FadeIn } from '@/components/motion/FadeIn'
-import { Magnet } from '@/components/motion/Magnet'
 
 function MarqueeTile({ item }: { item: MarqueeProject }) {
   const content = (
@@ -129,82 +128,56 @@ export function KineticHero() {
       className="relative flex flex-col justify-between pt-8 sm:pt-10 pb-14 sm:pb-16"
       style={{ overflowX: 'clip' }}
     >
-      {/* Top Hero Typography Stage */}
-      <div className="container-editorial">
-        <FadeIn immediate delay={0} y={-16} duration={0.6}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-surface px-4 py-1.5 ring-1 ring-border">
-              <span
-                className="h-2 w-2 shrink-0 rounded-full bg-accent animate-pulse-dot"
-                aria-hidden="true"
-              />
-              <span className="font-mono text-[11px] tracking-[0.04em] text-muted">
-                {t(profile.availability)}
-              </span>
-            </div>
-
-            <span className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
-              <span className="text-accent font-medium">{allMarqueeProjects.length}</span>
-              <span>
-                {lang === 'en'
-                  ? 'Projects · Product, Branding, Broadcast & Campaigns'
-                  : 'Projets · Produit, Branding, Broadcast & Campagnes'}
-              </span>
-            </span>
-          </div>
-        </FadeIn>
-
+      {/* Top Hero Typography Stage — Centered */}
+      <div className="container-editorial flex flex-col items-center text-center">
         {/* Massive MotionSites-Inspired Architectural Gradient Heading */}
-        <div className="mt-5 sm:mt-4 overflow-hidden">
-          <FadeIn immediate delay={0.12} y={40} duration={0.75}>
-            <h1 className="hero-heading w-full font-display font-bold uppercase tracking-[-0.045em] leading-[0.94] text-[12.2vw] sm:text-[11.5vw] lg:text-[10.8vw] whitespace-nowrap select-none">
-              {lang === 'en' ? 'HI, I’M ZIED' : 'HI, I’M ZIED'}
+        <div className="w-full overflow-hidden">
+          <FadeIn immediate delay={0.08} y={40} duration={0.75}>
+            <h1 className="hero-heading w-full text-center font-display font-bold uppercase tracking-[-0.045em] leading-[0.94] text-[12.2vw] sm:text-[11.5vw] lg:text-[10.8vw] whitespace-nowrap select-none">
+              HI, I’M ZIED
             </h1>
           </FadeIn>
         </div>
 
-        {/* Hero Statement + Magnetic CTA Row */}
-        <div className="mt-6 sm:mt-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <FadeIn immediate delay={0.28} y={20} duration={0.65}>
-            <div className="space-y-2 max-w-[540px]">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-                {t(profile.role)} · Design that ships.
-              </p>
-              <p className="text-[15px] sm:text-[17px] leading-[1.55] text-muted font-normal">
-                {lang === 'en'
-                  ? '17 years across 3 continents crafting AI-integrated SaaS, web & mobile products, global broadcast identities, and award-winning brand campaigns.'
-                  : '17 ans sur 3 continents à concevoir des plateformes SaaS IA, produits web & mobiles, identités broadcast mondiales et campagnes de marque primées.'}
-              </p>
-            </div>
-          </FadeIn>
+        {/* Centered Role + Statement */}
+        <FadeIn immediate delay={0.22} y={20} duration={0.65} className="mt-6 sm:mt-7 max-w-2xl">
+          <div className="space-y-2.5 text-center">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+              {t(profile.role)} · Design that ships.
+            </p>
+            <p className="text-[15px] sm:text-[17px] leading-[1.6] text-muted font-normal">
+              {lang === 'en'
+                ? '17 years across 3 continents crafting AI-integrated SaaS, web & mobile products, global broadcast identities, and award-winning brand campaigns.'
+                : '17 ans sur 3 continents à concevoir des plateformes SaaS IA, produits web & mobiles, identités broadcast mondiales et campagnes de marque primées.'}
+            </p>
+          </div>
+        </FadeIn>
 
-          <FadeIn immediate delay={0.4} y={20} duration={0.65}>
-            <div className="flex flex-wrap items-center gap-3">
-              <Magnet padding={120} strength={3.2}>
-                <Link href="/contact" className="btn-kinetic">
-                  <span>{lang === 'en' ? 'Contact Me' : 'Me Contacter'}</span>
-                  <ArrowUpRight size={15} weight="regular" />
-                </Link>
-              </Magnet>
+        {/* Centered CTA Row Directly Below Statement */}
+        <FadeIn immediate delay={0.34} y={20} duration={0.65} className="mt-7">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href="/contact" className="btn-kinetic">
+              <span>{lang === 'en' ? 'Contact Me' : 'Me Contacter'}</span>
+              <ArrowUpRight size={15} weight="regular" />
+            </Link>
 
-              <Link href="/work" className="group btn-secondary">
-                <span>{lang === 'en' ? 'UX & Product Work' : 'Projets UX & Produit'}</span>
-                <span className="btn-icon-nest-subtle">
-                  <ArrowUpRight size={15} weight="regular" />
-                </span>
-              </Link>
+            <Link href="/work" className="group btn-secondary">
+              <span>{lang === 'en' ? 'UX & Product Work' : 'Projets UX & Produit'}</span>
+              <span className="btn-icon-nest-subtle">
+                <ArrowUpRight size={15} weight="regular" />
+              </span>
+            </Link>
 
-              <a
-                href={profile.cvFiles[lang]}
-                download
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:text-accent"
-              >
-                <DownloadSimple size={15} weight="regular" />
-                <span>CV</span>
-              </a>
-            </div>
-          </FadeIn>
-        </div>
+            <a
+              href={profile.cvFiles[lang]}
+              download
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[13px] font-medium text-muted transition-colors hover:text-accent"
+            >
+              <DownloadSimple size={15} weight="regular" />
+              <span>CV</span>
+            </a>
+          </div>
+        </FadeIn>
       </div>
 
       {/* FULL-PORTFOLIO DUAL-ROW KINETIC MARQUEE (ALL 37 PROJECTS) */}

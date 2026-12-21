@@ -6,7 +6,6 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import { useI18n } from '@/lib/i18n'
 import { FadeIn } from '@/components/motion/FadeIn'
 import { AnimatedText } from '@/components/motion/AnimatedText'
-import { Magnet } from '@/components/motion/Magnet'
 import { assetPath } from '@/lib/assetPath'
 
 const cornerArtifacts = [
@@ -96,12 +95,10 @@ export function ManifestoAbout() {
 
         <FadeIn delay={0.15} y={24}>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Magnet padding={100} strength={3.2}>
-              <Link href="/contact" className="btn-kinetic">
-                <span>{lang === 'en' ? 'Contact Me' : 'Me Contacter'}</span>
-                <ArrowUpRight size={15} weight="regular" />
-              </Link>
-            </Magnet>
+            <Link href="/contact" className="btn-kinetic">
+              <span>{lang === 'en' ? 'Contact Me' : 'Me Contacter'}</span>
+              <ArrowUpRight size={15} weight="regular" />
+            </Link>
             <Link href="/about" className="group btn-secondary">
               <span>{lang === 'en' ? 'Full bio & CV' : 'Parcours complet & CV'}</span>
               <span className="btn-icon-nest-subtle">

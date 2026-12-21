@@ -83,9 +83,7 @@
   }
 
   .btn-kinetic {
-    background: linear-gradient(123deg, #0b0b0d 6%, #1d4ed8 48%, #2563eb 78%, #0f172a 100%);
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22);
-    @apply inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-white outline outline-2 outline-white/25 -outline-offset-[3px] transition-[transform,filter,box-shadow] duration-200 hover:brightness-110 active:scale-[0.97];
+    @apply inline-flex items-center gap-2.5 rounded-full bg-[#2563EB] px-7 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.12em] text-white shadow-[0_6px_20px_rgba(37,99,235,0.28)] transition-[transform,background-color,box-shadow] duration-200 hover:bg-[#1D4ED8] active:scale-[0.97];
   }
 
   .btn-ghost-dark {
@@ -145,4 +143,28 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes logo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-logo-marquee {
+  animation: logo-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-logo-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-marquee {
+    animation: none;
+  }
 }

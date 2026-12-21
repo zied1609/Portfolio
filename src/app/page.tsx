@@ -12,8 +12,26 @@ import { KineticServices } from '@/components/home/KineticServices'
 import { StickyProjectsStack } from '@/components/home/StickyProjectsStack'
 import { AiWorkbench } from '@/components/home/AiWorkbench'
 import { Reveal } from '@/components/ui/Reveal'
-import { Magnet } from '@/components/motion/Magnet'
 import { AnimatedKpi } from '@/components/motion/AnimatedKpi'
+import { assetPath } from '@/lib/assetPath'
+
+const brandLogos = [
+  { name: 'Bonjour-santé', src: '/images/logos/bonjour-sante.webp', height: 'h-7' },
+  { name: 'beIN SPORTS', src: '/images/logos/bein.svg', height: 'h-6' },
+  { name: 'Tootelo Innovation', src: '/images/logos/tootelo.webp', height: 'h-7' },
+  { name: 'Bloop360', src: '/images/logos/bloop360.webp', height: 'h-7' },
+  { name: 'FIFA', src: '/images/logos/fifa.svg', height: 'h-6' },
+  { name: 'Coca-Cola', src: '/images/logos/cocacola.svg', height: 'h-7' },
+  { name: 'Orange', src: '/images/logos/orange.svg', height: 'h-6' },
+  { name: 'McCafé / McDonald’s', src: '/images/logos/mcdonalds.svg', height: 'h-6' },
+  { name: 'Sony', src: '/images/logos/sony.svg', height: 'h-5' },
+  { name: 'Apple', src: '/images/logos/apple.svg', height: 'h-6' },
+  { name: 'Shell', src: '/images/logos/shell.svg', height: 'h-7' },
+  { name: 'LG', src: '/images/logos/lg.svg', height: 'h-6' },
+  { name: 'Fanta', src: '/images/logos/fanta.svg', height: 'h-7' },
+  { name: 'Fiat', src: '/images/logos/fiat.svg', height: 'h-6' },
+  { name: 'Western Union', src: '/images/logos/westernunion.svg', height: 'h-6' },
+]
 
 export default function HomePage() {
   const { lang, t } = useI18n()
@@ -64,17 +82,36 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="border-t border-border pt-8">
-            <p className="eyebrow-mono mb-5">{t(uiCopy.sections.trustedBy)}</p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              {profile.trustedBrands.map((brand) => (
-                <span
-                  key={brand}
-                  className="font-display text-[15px] font-medium tracking-[-0.015em] text-muted/85"
-                >
-                  {brand}
-                </span>
-              ))}
+          {/* Centered Continuous Brand Logo Carousel */}
+          <div className="border-t border-border pt-10 text-center">
+            <p className="eyebrow-mono mb-6">{t(uiCopy.sections.trustedBy)}</p>
+
+            <div className="relative mx-auto max-w-5xl overflow-hidden py-2">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-24 bg-gradient-to-r from-background via-background/70 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-24 bg-gradient-to-l from-background via-background/70 to-transparent"
+              />
+
+              <div className="animate-logo-marquee flex w-max items-center gap-12 sm:gap-16">
+                {[...brandLogos, ...brandLogos].map((brand, i) => (
+                  <div
+                    key={`${brand.name}-${i}`}
+                    title={brand.name}
+                    className="flex shrink-0 items-center justify-center"
+                  >
+                    <img
+                      src={assetPath(brand.src)}
+                      alt={brand.name}
+                      loading="lazy"
+                      className={`${brand.height} w-auto max-w-[130px] object-contain brightness-0 opacity-60 transition-opacity duration-200 hover:opacity-100 dark:invert dark:opacity-70 dark:hover:opacity-100`}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -105,12 +142,10 @@ export default function HomePage() {
                 {t(uiCopy.sections.closingSubtitle)}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-3">
-                <Magnet padding={100} strength={3.2}>
-                  <Link href="/contact" className="btn-kinetic">
-                    <span>{t(uiCopy.hero.ctaSecondary)}</span>
-                    <ArrowUpRight size={15} weight="regular" />
-                  </Link>
-                </Magnet>
+                <Link href="/contact" className="btn-kinetic">
+                  <span>{t(uiCopy.hero.ctaSecondary)}</span>
+                  <ArrowUpRight size={15} weight="regular" />
+                </Link>
                 <a href={`mailto:${profile.email}`} className="group btn-secondary">
                   <span>{profile.email}</span>
                   <span className="btn-icon-nest-subtle">
