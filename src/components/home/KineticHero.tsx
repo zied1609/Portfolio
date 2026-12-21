@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, DownloadSimple } from '@phosphor-icons/react'
 import { useI18n } from '@/lib/i18n'
@@ -63,52 +63,66 @@ function MarqueeTile({ item }: { item: MarqueeProject }) {
 export function KineticHero() {
   const { lang, t } = useI18n()
   const marqueeRef = useRef<HTMLDivElement>(null)
-  const [scrollOffset, setScrollOffset] = useState(0)
-  const [autoDrift, setAutoDrift] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const row1Ref = useRef<HTMLDivElement>(null)
+  const row2Ref = useRef<HTMLDivElement>(null)
+  const pausedRef = useRef(false)
+  const scrollOffsetRef = useRef(0)
+  const autoDriftRef = useRef(0)
 
-  // Scroll-driven horizontal displacement (MotionSites mechanic: passive listener + translateX)
+  // Zero-re-render 120fps kinetic loop (Emil Kowalski design-eng standard + prefers-reduced-motion)
   useEffect(() => {
-    let rafId = 0
-    const onScroll = () => {
-      cancelAnimationFrame(rafId)
-      rafId = requestAnimationFrame(() => {
-        if (!marqueeRef.current) return
-        const rect = marqueeRef.current.getBoundingClientRect()
-        const sectionTop = rect.top + window.scrollY
-        const raw = (window.scrollY - sectionTop + window.innerHeight) * 0.32
-        setScrollOffset(raw)
-      })
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+    const applyTransforms = () => {
+      const combined = (scrollOffsetRef.current + autoDriftRef.current) % 2400
+      const row1X = -1200 + combined * 0.45
+      const row2X = -400 - combined * 0.45
+      if (row1Ref.current) {
+        row1Ref.current.style.transform = `translate3d(${row1X}px, 0, 0)`
+      }
+      if (row2Ref.current) {
+        row2Ref.current.style.transform = `translate3d(${row2X}px, 0, 0)`
+      }
     }
+
+    const onScroll = () => {
+      if (!marqueeRef.current) return
+      const rect = marqueeRef.current.getBoundingClientRect()
+      const sectionTop = rect.top + window.scrollY
+      scrollOffsetRef.current = (window.scrollY - sectionTop + window.innerHeight) * 0.32
+      applyTransforms()
+    }
+
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [])
 
-  // Gentle ambient kinetic glide so the Hero Marquee feels alive immediately on load
-  useEffect(() => {
+    if (prefersReduced) {
+      return () => window.removeEventListener('scroll', onScroll)
+    }
+
     let raf = 0
     let last = performance.now()
     const tick = (now: number) => {
       const dt = Math.min(now - last, 50)
       last = now
-      if (!paused) {
-        setAutoDrift((prev) => (prev + dt * 0.028) % 3600)
+      if (!pausedRef.current) {
+        autoDriftRef.current = (autoDriftRef.current + dt * 0.028) % 3600
+        applyTransforms()
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [paused])
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
   const row1Items = [...marqueeRowOne, ...marqueeRowOne, ...marqueeRowOne]
   const row2Items = [...marqueeRowTwo, ...marqueeRowTwo, ...marqueeRowTwo]
-
-  const row1X = -1200 + ((scrollOffset + autoDrift) % 2400) * 0.45
-  const row2X = -400 - ((scrollOffset + autoDrift) % 2400) * 0.45
 
   return (
     <section
@@ -197,8 +211,12 @@ export function KineticHero() {
       <FadeIn immediate delay={0.48} y={28} duration={0.8} className="mt-10 sm:mt-12">
         <div
           ref={marqueeRef}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseEnter={() => {
+            pausedRef.current = true
+          }}
+          onMouseLeave={() => {
+            pausedRef.current = false
+          }}
           className="relative w-full space-y-3 py-2"
           style={{ overflowX: 'clip' }}
         >
@@ -214,9 +232,10 @@ export function KineticHero() {
 
           {/* Row 1 — Moves RIGHT on scroll */}
           <div
+            ref={row1Ref}
             className="flex items-center gap-3"
             style={{
-              transform: `translate3d(${row1X}px, 0, 0)`,
+              transform: 'translate3d(-1200px, 0, 0)',
               willChange: 'transform',
             }}
           >
@@ -227,9 +246,10 @@ export function KineticHero() {
 
           {/* Row 2 — Moves LEFT on scroll */}
           <div
+            ref={row2Ref}
             className="flex items-center gap-3"
             style={{
-              transform: `translate3d(${row2X}px, 0, 0)`,
+              transform: 'translate3d(-400px, 0, 0)',
               willChange: 'transform',
             }}
           >

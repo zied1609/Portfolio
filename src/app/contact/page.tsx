@@ -21,18 +21,50 @@ export default function ContactPage() {
   const [email, setEmail] = useState('')
   const [scope, setScope] = useState('role')
   const [message, setMessage] = useState('')
+  const [botcheck, setBotcheck] = useState('')
+  const [errorDetail, setErrorDetail] = useState('')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent' | 'error'>('idle')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (botcheck) return
     if (!name.trim() || !email.trim() || !message.trim()) return
     setStatus('submitting')
-    const subject = encodeURIComponent(`[Portfolio] ${scope} — ${name.trim()}`)
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\nFocus: ${scope}\n\n${message.trim()}`
-    )
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-    setStatus('sent')
+    setErrorDetail('')
+
+    const selectedScope = scopes.find((s) => s.id === scope)
+    const scopeLabel = selectedScope ? selectedScope.label.en : scope
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || ''
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `[Portfolio] ${scopeLabel} — ${name.trim()}`,
+          from_name: 'Zied Belghith Portfolio',
+          name: name.trim(),
+          email: email.trim(),
+          replyto: email.trim(),
+          scope: scopeLabel,
+          language: lang.toUpperCase(),
+          message: message.trim(),
+          botcheck: '',
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || 'Submission failed')
+      }
+      setStatus('sent')
+    } catch (err) {
+      setErrorDetail(err instanceof Error ? err.message : '')
+      setStatus('error')
+    }
   }
 
   return (
@@ -135,6 +167,17 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Invisible anti-spam honeypot */}
+                    <input
+                      type="text"
+                      name="botcheck"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={botcheck}
+                      onChange={(e) => setBotcheck(e.target.value)}
+                      className="hidden"
+                      aria-hidden="true"
+                    />
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div className="space-y-2">
                         <label htmlFor="contact-name" className="eyebrow-mono block">
@@ -207,11 +250,22 @@ export default function ContactPage() {
                     </div>
 
                     {status === 'error' && (
-                      <p className="text-sm text-red-600 dark:text-red-400">
-                        {lang === 'en'
-                          ? 'Something went wrong. Please email zied.belghith@gmail.com directly.'
-                          : 'Une erreur est survenue. Écrivez directement à zied.belghith@gmail.com.'}
-                      </p>
+                      <div className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400 space-y-1">
+                        <p>
+                          {lang === 'en'
+                            ? 'Could not send directly. You can email zied.belghith@gmail.com directly:'
+                            : 'Envoi direct impossible. Vous pouvez écrire directement à zied.belghith@gmail.com :'}
+                        </p>
+                        <a
+                          href={`mailto:${profile.email}?subject=${encodeURIComponent(`[Portfolio] ${scope} — ${name}`)}&body=${encodeURIComponent(message)}`}
+                          className="inline-block font-medium underline underline-offset-4"
+                        >
+                          {profile.email}
+                        </a>
+                        {errorDetail && (
+                          <p className="text-xs opacity-75">{errorDetail}</p>
+                        )}
+                      </div>
                     )}
 
                     <div className="pt-1">

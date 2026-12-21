@@ -191,10 +191,12 @@ export default function AboutPage() {
               </div>
               <div className="border-t border-border pt-4 space-y-1.5 text-sm text-muted">
                 <p>
-                  <span className="font-medium text-foreground">Français</span> — Native / Bilingual
+                  <span className="font-medium text-foreground">Français</span> —{' '}
+                  {t({ en: 'Native / Bilingual', fr: 'Langue maternelle / Bilingue' })}
                 </p>
                 <p>
-                  <span className="font-medium text-foreground">English</span> — Full Professional
+                  <span className="font-medium text-foreground">English</span> —{' '}
+                  {t({ en: 'Full Professional', fr: 'Maîtrise professionnelle complète' })}
                 </p>
               </div>
             </div>
