@@ -13,31 +13,54 @@ import { StickyProjectsStack } from '@/components/home/StickyProjectsStack'
 import { AiWorkbench } from '@/components/home/AiWorkbench'
 import { Reveal } from '@/components/ui/Reveal'
 import { Magnet } from '@/components/motion/Magnet'
+import { AnimatedKpi } from '@/components/motion/AnimatedKpi'
 
 export default function HomePage() {
-  const { t } = useI18n()
+  const { lang, t } = useI18n()
+
+  const homeKpis = [
+    {
+      value: 17,
+      suffix: '+',
+      label: lang === 'en' ? 'Years across 3 continents' : 'Ans sur 3 continents',
+      detail: 'Montréal · Doha · Tunis',
+      barPercent: 94,
+    },
+    {
+      value: 60,
+      prefix: '-',
+      suffix: '%',
+      label: lang === 'en' ? 'Development time' : 'Temps de développement',
+      detail: lang === 'en' ? 'Prototype-first in real code' : 'Prototype-first dans le vrai code',
+      barPercent: 86,
+    },
+    {
+      value: 3.5,
+      decimals: 1,
+      suffix: 'M+',
+      label: lang === 'en' ? 'Annual platform users' : 'Utilisateurs annuels',
+      detail: 'Bonjour-santé.ca',
+      barPercent: 96,
+    },
+    {
+      value: 17,
+      label: lang === 'en' ? 'Creative awards' : 'Prix créatifs',
+      detail: "Dubai Lynx · 16× Pros d'Or",
+      barPercent: 100,
+    },
+  ]
 
   return (
     <div style={{ overflowX: 'clip' }}>
       {/* 1. KINETIC HERO + ALL 37 PORTFOLIO PROJECTS DUAL-ROW SCROLL MARQUEE */}
       <KineticHero />
 
-      {/* 2. VERIFIED CV METRICS & TRUSTED BRANDS BAND */}
-      <section className="border-t border-border bg-surface/40 py-14 md:py-16">
+      {/* 2. SCROLL-ANIMATED KPI SHOWCASE + TRUSTED BRANDS */}
+      <section className="border-t border-border bg-surface/40 py-14 md:py-20">
         <div className="container-editorial space-y-12">
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {profile.metrics.map((metric) => (
-              <div key={metric.value} className="space-y-1.5">
-                <p className="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-foreground">
-                  {metric.value}
-                </p>
-                <p className="text-[14px] font-medium text-foreground">
-                  {t(metric.label)}
-                </p>
-                <p className="font-mono text-[11px] text-subtle">
-                  {t(metric.detail)}
-                </p>
-              </div>
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {homeKpis.map((kpi, idx) => (
+              <AnimatedKpi key={kpi.label} item={kpi} delay={idx * 0.08} />
             ))}
           </div>
 
@@ -63,14 +86,14 @@ export default function HomePage() {
       {/* 4. CURVED-TOP SERVICES — Bold Numbered Editorial Capabilities */}
       <KineticServices />
 
-      {/* 5. STICKY-STACKING FLAGSHIP PROJECTS (Dark Obsidian Contrast Band) */}
+      {/* 5. STICKY-STACKING FLAGSHIP PROJECTS (Dark Obsidian Contrast Band + Dark KPIs) */}
       <StickyProjectsStack />
 
       {/* 6. SIGNATURE AI DESIGN ENGINEERING WORKBENCH (Live Tokens & Claude Code Skills) */}
       <AiWorkbench />
 
       {/* 7. CLOSING EDITORIAL CTA */}
-      <section className="border-t border-border bg-surface/50 py-24 md:py-32">
+      <section className="border-t border-border bg-surface/50 py-20 md:py-28">
         <div className="container-editorial">
           <Reveal>
             <div className="max-w-3xl space-y-6">

@@ -14,7 +14,15 @@ import { uiCopy } from '@/data/copy'
 import { ProjectCard } from '@/components/work/ProjectCard'
 import { cn } from '@/lib/cn'
 
-const validFilters = new Set<string>(['All', 'Web', 'Mobile', 'SaaS', 'API', 'Branding'])
+const validFilters = new Set<string>([
+  'All',
+  'Web',
+  'Mobile',
+  'SaaS',
+  'API',
+  'Branding',
+  'Campaigns',
+])
 
 function WorkArchiveContent() {
   const { t } = useI18n()

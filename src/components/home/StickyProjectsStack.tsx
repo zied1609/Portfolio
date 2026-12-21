@@ -7,6 +7,7 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import { useI18n } from '@/lib/i18n'
 import { projects } from '@/data/projects'
 import { FadeIn } from '@/components/motion/FadeIn'
+import { AnimatedKpi } from '@/components/motion/AnimatedKpi'
 import { assetPath } from '@/lib/assetPath'
 
 interface StackedProjectData {
@@ -34,9 +35,9 @@ const stackedProjects: StackedProjectData[] = [
       en: 'Healthcare platform redesign & regulated AI assistant for 3.5M+ annual users',
       fr: 'Refonte plateforme santé & assistant IA réglementé pour 3,5 M+ utilisateurs/an',
     },
-    leftTop: '/images/projects/bonjour-sante-1.jpg',
-    leftBottom: '/images/projects/bonjour-sante-2.jpg',
-    rightMain: '/images/projects/bonjour-sante-hero.jpg',
+    leftTop: '/images/projects/bonjour-sante-1.webp',
+    leftBottom: '/images/projects/bonjour-sante-2.webp',
+    rightMain: '/images/projects/bonjour-sante-hero.webp',
   },
   {
     number: '02',
@@ -49,9 +50,9 @@ const stackedProjects: StackedProjectData[] = [
       en: '360° peer feedback & multi-role HR analytics dashboards',
       fr: 'Plateforme SaaS RH d’évaluation 360° & analytics multirôles',
     },
-    leftTop: '/images/projects/bloop360-1.jpg',
-    leftBottom: '/images/projects/job-search-hero.jpg',
-    rightMain: '/images/projects/bloop360-hero.jpg',
+    leftTop: '/images/projects/bloop360-1.webp',
+    leftBottom: '/images/projects/job-search-hero.webp',
+    rightMain: '/images/projects/bloop360-hero.webp',
   },
   {
     number: '03',
@@ -64,9 +65,9 @@ const stackedProjects: StackedProjectData[] = [
       en: 'Curated web marketplace and brand identity for classic & collector cars',
       fr: 'Marketplace éditoriale et identité visuelle pour voitures classiques',
     },
-    leftTop: '/images/projects/otokee-1.jpg',
-    leftBottom: '/images/projects/property-finder-hero.jpg',
-    rightMain: '/images/projects/otokee-hero.jpg',
+    leftTop: '/images/projects/otokee-1.webp',
+    leftBottom: '/images/projects/property-finder-hero.webp',
+    rightMain: '/images/projects/otokee-hero.webp',
   },
   {
     number: '04',
@@ -79,9 +80,9 @@ const stackedProjects: StackedProjectData[] = [
       en: '0→1 brand universe, tokenized component system & streaming UI across 4 platforms',
       fr: 'Univers de marque 0→1, système par tokens et interface streaming multi-écrans',
     },
-    leftTop: '/images/projects/tod-branding-hero.jpg',
-    leftBottom: '/images/projects/bein-connect-hero.jpg',
-    rightMain: '/images/projects/tod-ui-hero.jpg',
+    leftTop: '/images/projects/tod-branding-hero.webp',
+    leftBottom: '/images/projects/bein-connect-hero.webp',
+    rightMain: '/images/projects/tod-ui-hero.webp',
   },
 ]
 
@@ -191,15 +192,60 @@ export function StickyProjectsStack() {
     <section className="relative z-10 -mt-8 sm:-mt-10 md:-mt-12 rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] bg-[#0C0C0C] text-[#F5F5F7] py-20 sm:py-24 md:py-32">
       <div className="container-editorial">
         <FadeIn y={36}>
-          <div className="flex flex-col items-center text-center mb-14 sm:mb-20">
+          <div className="flex flex-col items-center text-center mb-12 sm:mb-14">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#60A5FA] mb-3">
-              {lang === 'en' ? 'Flagship Case Studies' : 'Études de Cas Phares'}
+              {lang === 'en' ? 'Flagship Platforms & Systems' : 'Plateformes & Systèmes Phares'}
             </p>
             <h2 className="hero-heading-dark font-display font-bold uppercase tracking-[-0.04em] leading-none text-[clamp(2.75rem,8.5vw,7.5rem)]">
               {lang === 'en' ? 'Projects' : 'Projets'}
             </h2>
           </div>
         </FadeIn>
+
+        {/* Scroll-Animated Dark KPI Strip */}
+        <div className="mb-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <AnimatedKpi
+            variant="dark"
+            delay={0}
+            item={{
+              value: 14,
+              label: lang === 'en' ? 'Case studies & archives' : 'Études de cas & archives',
+              detail: lang === 'en' ? '100% WebP high-res boards' : '100 % planches HD WebP',
+              barPercent: 95,
+            }}
+          />
+          <AnimatedKpi
+            variant="dark"
+            delay={0.08}
+            item={{
+              value: 37,
+              label: lang === 'en' ? 'Shipped portfolio works' : 'Projets livrés',
+              detail: lang === 'en' ? 'Platforms, OTT, Brand & 360°' : 'Plateformes, OTT, Marque & 360°',
+              barPercent: 90,
+            }}
+          />
+          <AnimatedKpi
+            variant="dark"
+            delay={0.16}
+            item={{
+              value: 100,
+              suffix: 'M+',
+              label: lang === 'en' ? 'FIFA World Cup reach' : 'Audience Coupe du Monde',
+              detail: lang === 'en' ? 'beIN Broadcast Identity' : 'Identité Broadcast beIN',
+              barPercent: 100,
+            }}
+          />
+          <AnimatedKpi
+            variant="dark"
+            delay={0.24}
+            item={{
+              value: 4,
+              label: lang === 'en' ? 'Multi-platform ecosystems' : 'Écosystèmes multi-écrans',
+              detail: 'iOS · Android · Web · Smart TV',
+              barPercent: 88,
+            }}
+          />
+        </div>
 
         {/* Sticky Stacking Cards Container */}
         <div ref={containerRef} className="relative pb-8">

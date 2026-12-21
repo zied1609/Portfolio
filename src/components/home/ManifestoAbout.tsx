@@ -11,7 +11,7 @@ import { assetPath } from '@/lib/assetPath'
 
 const cornerArtifacts = [
   {
-    src: assetPath('/images/marquee/01-bonjour-sante.jpg'),
+    src: assetPath('/images/marquee/01-bonjour-sante.webp'),
     alt: 'Bonjour-santé.ca',
     pos: 'top-[7%] left-[2%] xl:left-[4%]',
     x: -70,
@@ -19,7 +19,7 @@ const cornerArtifacts = [
     rotate: '-rotate-3',
   },
   {
-    src: assetPath('/images/marquee/02-bloop360.jpg'),
+    src: assetPath('/images/marquee/02-bloop360.webp'),
     alt: 'Bloop360',
     pos: 'bottom-[9%] left-[4%] xl:left-[7%]',
     x: -70,
@@ -27,7 +27,7 @@ const cornerArtifacts = [
     rotate: 'rotate-2',
   },
   {
-    src: assetPath('/images/marquee/07-tod-branding.jpg'),
+    src: assetPath('/images/marquee/07-tod-branding.webp'),
     alt: 'TOD Brand Identity',
     pos: 'top-[8%] right-[2%] xl:right-[4%]',
     x: 70,
@@ -35,7 +35,7 @@ const cornerArtifacts = [
     rotate: 'rotate-3',
   },
   {
-    src: assetPath('/images/marquee/30-bein-fifa-world-cup-russia-2018.jpg'),
+    src: assetPath('/images/marquee/30-bein-fifa-world-cup-russia-2018.webp'),
     alt: 'beIN FIFA World Cup Broadcast',
     pos: 'bottom-[9%] right-[4%] xl:right-[7%]',
     x: 70,
