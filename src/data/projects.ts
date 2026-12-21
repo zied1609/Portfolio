@@ -1,4 +1,5 @@
 import type { LocalizedText } from '@/lib/i18n'
+import { assetPath } from '@/lib/assetPath'
 
 export type Discipline = 'Web' | 'Mobile' | 'SaaS' | 'API' | 'Branding'
 
@@ -29,7 +30,7 @@ export interface Project {
 // Strictly curated from ziedbelghith.myportfolio.com & CV:
 // ONLY Web, Mobile, SaaS, API/Design Systems, and Branding.
 // Pure advertising / print / social campaigns excluded per brief.
-export const projects: Project[] = [
+const rawProjects: Project[] = [
   {
     id: 'bonjour-sante',
     slug: 'bonjour-sante',
@@ -474,6 +475,12 @@ export const projects: Project[] = [
     order: 11,
   },
 ]
+
+export const projects: Project[] = rawProjects.map((p) => ({
+  ...p,
+  heroImage: assetPath(p.heroImage),
+  galleryImages: p.galleryImages.map(assetPath),
+}))
 
 export const featuredProjects = projects
   .filter((p) => p.featured)

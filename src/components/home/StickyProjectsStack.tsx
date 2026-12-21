@@ -7,6 +7,7 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import { useI18n } from '@/lib/i18n'
 import { projects } from '@/data/projects'
 import { FadeIn } from '@/components/motion/FadeIn'
+import { assetPath } from '@/lib/assetPath'
 
 interface StackedProjectData {
   number: string
@@ -141,7 +142,7 @@ function StickyCard({ item, index, total, progress }: CardProps) {
               className="group block overflow-hidden rounded-[20px] sm:rounded-[28px] bg-zinc-900 ring-1 ring-white/10 h-[150px] sm:h-[185px] lg:h-[210px]"
             >
               <img
-                src={item.leftTop}
+                src={assetPath(item.leftTop)}
                 alt={`${item.title} detail 1`}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 ease-clay group-hover:scale-[1.03]"
@@ -152,7 +153,7 @@ function StickyCard({ item, index, total, progress }: CardProps) {
               className="group hidden md:block overflow-hidden rounded-[20px] sm:rounded-[28px] bg-zinc-900 ring-1 ring-white/10 h-[175px] lg:h-[225px]"
             >
               <img
-                src={item.leftBottom}
+                src={assetPath(item.leftBottom)}
                 alt={`${item.title} detail 2`}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 ease-clay group-hover:scale-[1.03]"
@@ -166,7 +167,7 @@ function StickyCard({ item, index, total, progress }: CardProps) {
             className="group md:col-span-7 block overflow-hidden rounded-[20px] sm:rounded-[28px] bg-zinc-900 ring-1 ring-white/10 h-[230px] sm:h-[320px] md:h-full md:min-h-[380px] lg:min-h-[450px]"
           >
             <img
-              src={item.rightMain}
+              src={assetPath(item.rightMain)}
               alt={item.title}
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-700 ease-clay group-hover:scale-[1.03]"

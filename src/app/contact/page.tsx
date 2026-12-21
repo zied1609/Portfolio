@@ -27,17 +27,12 @@ export default function ContactPage() {
     e.preventDefault()
     if (!name.trim() || !email.trim() || !message.trim()) return
     setStatus('submitting')
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, scope, message, lang }),
-      })
-      if (!res.ok) throw new Error('Request failed')
-      setStatus('sent')
-    } catch {
-      setStatus('error')
-    }
+    const subject = encodeURIComponent(`[Portfolio] ${scope} — ${name.trim()}`)
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\nFocus: ${scope}\n\n${message.trim()}`
+    )
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+    setStatus('sent')
   }
 
   return (

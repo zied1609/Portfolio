@@ -1,4 +1,5 @@
 import type { LocalizedText } from '@/lib/i18n'
+import { assetPath } from '@/lib/assetPath'
 
 export const profile = {
   name: 'Zied Belghith',
@@ -21,8 +22,8 @@ export const profile = {
     fr: 'Montréal, QC · Ouvert aux postes Principal / Staff & mandats choisis',
   },
   cvFiles: {
-    en: '/cv/Zied_Belghith_CV_EN.pdf',
-    fr: '/cv/Zied_Belghith_CV_FR.pdf',
+    en: assetPath('/cv/Zied_Belghith_CV_EN.pdf'),
+    fr: assetPath('/cv/Zied_Belghith_CV_FR.pdf'),
   },
   hero: {
     headline: {
@@ -116,7 +117,7 @@ export const cycleInput = {
       codePreview: `# design-system.skill.md
 surface:  bg-canvas (#FFFFFF / #09090B)
 accent:   cobalt-600 (#2563EB / #60A5FA)
-type:     Plus Jakarta Sans (500) + JetBrains Mono
+type:     Google Sans (Display) + Onest (UI & Labels)
 a11y:     WCAG 2.1 AA · Contrast >= 4.5:1
 handoff:  Chain with QA + DEV review agents`,
     },

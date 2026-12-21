@@ -1,4 +1,5 @@
 import manifest from './marquee-manifest.json'
+import { assetPath } from '@/lib/assetPath'
 
 export interface MarqueeProject {
   id: string
@@ -42,7 +43,7 @@ export const allMarqueeProjects: MarqueeProject[] = manifest.map((item) => {
     id: item.id,
     title: item.title,
     category: inferCategory(item.id),
-    image: item.image,
+    image: assetPath(item.image),
     href: internal ? `/work/${internal.slug}` : item.portfolioUrl,
     isInternal: Boolean(internal),
   }

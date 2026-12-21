@@ -45,11 +45,10 @@
 
 ---
 
-## 2. Typography (100% Google Fonts via `next/font/google`)
+## 2. Typography (Strictly 2 Google Fonts)
 
-- **Display (`--font-display`)**: `Plus Jakarta Sans` (weights 400, 500, 600, 700) — restrained **Medium/SemiBold (500–600)** for large architectural headlines with `-0.035em` tracking and `1.02` line-height (Clay.global discipline).
-- **Body (`--font-sans`)**: `Instrument Sans` (weights 400, 500, 600) — ultra-crisp contemporary neo-grotesque for UI and editorial copy (`1.6`–`1.65` line-height, `max-w-[65ch]`).
-- **Technical / Tokens (`--font-mono`)**: `JetBrains Mono` (weights 400, 500) — exclusively for index numbers (`01`), design tokens, Claude Code skill snippets, years, and system metadata.
+- **Display (`font-display`)**: `Google Sans` (weights 400–700 via Google Fonts) — Display headings, hero title, section titles, and oversized numbers.
+- **Body, UI & Technical Labels (`font-sans` & `font-mono`)**: `Onest` (weights 400–700 via `next/font/google`, `latin` + `latin-ext`) — Body copy, navigation, buttons, metadata labels, eyebrows, and code/token previews.
 - **Icons**: `@phosphor-icons/react` (`weight="light"` / `"regular"`) — refined hairline geometry.
 
 ---

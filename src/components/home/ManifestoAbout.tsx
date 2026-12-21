@@ -7,10 +7,11 @@ import { useI18n } from '@/lib/i18n'
 import { FadeIn } from '@/components/motion/FadeIn'
 import { AnimatedText } from '@/components/motion/AnimatedText'
 import { Magnet } from '@/components/motion/Magnet'
+import { assetPath } from '@/lib/assetPath'
 
 const cornerArtifacts = [
   {
-    src: '/images/marquee/01-bonjour-sante.jpg',
+    src: assetPath('/images/marquee/01-bonjour-sante.jpg'),
     alt: 'Bonjour-santé.ca',
     pos: 'top-[7%] left-[2%] xl:left-[4%]',
     x: -70,
@@ -18,7 +19,7 @@ const cornerArtifacts = [
     rotate: '-rotate-3',
   },
   {
-    src: '/images/marquee/02-bloop360.jpg',
+    src: assetPath('/images/marquee/02-bloop360.jpg'),
     alt: 'Bloop360',
     pos: 'bottom-[9%] left-[4%] xl:left-[7%]',
     x: -70,
@@ -26,7 +27,7 @@ const cornerArtifacts = [
     rotate: 'rotate-2',
   },
   {
-    src: '/images/marquee/07-tod-branding.jpg',
+    src: assetPath('/images/marquee/07-tod-branding.jpg'),
     alt: 'TOD Brand Identity',
     pos: 'top-[8%] right-[2%] xl:right-[4%]',
     x: 70,
@@ -34,7 +35,7 @@ const cornerArtifacts = [
     rotate: 'rotate-3',
   },
   {
-    src: '/images/marquee/30-bein-fifa-world-cup-russia-2018.jpg',
+    src: assetPath('/images/marquee/30-bein-fifa-world-cup-russia-2018.jpg'),
     alt: 'beIN FIFA World Cup Broadcast',
     pos: 'bottom-[9%] right-[4%] xl:right-[7%]',
     x: 70,

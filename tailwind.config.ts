@@ -10,9 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['var(--font-onest)', 'system-ui', 'sans-serif'],
+        display: ['"Google Sans"', 'var(--font-onest)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-onest)', 'system-ui', 'sans-serif'],
       },
       colors: {
         background: 'rgb(var(--bg) / <alpha-value>)',
