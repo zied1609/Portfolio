@@ -214,7 +214,7 @@ const rawProjects: Project[] = [
     kpis: [
       { value: 4, label: { en: 'Platforms (iOS/Android/Web/TV)', fr: 'Plateformes (iOS/Android/Web/TV)' }, barPercent: 100 },
       { value: 2, label: { en: 'LTR & RTL native', fr: 'LTR & RTL natif' }, barPercent: 90 },
-      { value: 0, prefix: '0→1', suffix: '', label: { en: 'Built from scratch', fr: 'Lancé de zéro' }, barPercent: 95 },
+      { value: 1, prefix: '0→', suffix: '', label: { en: 'Built from scratch', fr: 'Lancé de zéro' }, barPercent: 95 },
     ],
     deliverables: [
       { en: 'Cross-Platform Streaming UI', fr: 'UI Streaming Multi-Plateformes' },
