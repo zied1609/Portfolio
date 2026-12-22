@@ -131,9 +131,9 @@ export function KineticHero() {
       {/* Top Hero Typography Stage — Centered */}
       <div className="container-editorial flex flex-col items-center text-center">
         {/* Massive MotionSites-Inspired Architectural Gradient Heading */}
-        <div className="w-full overflow-hidden">
+        <div className="w-full">
           <FadeIn immediate delay={0.08} y={40} duration={0.75}>
-            <h1 className="hero-heading w-full text-center font-display font-bold uppercase tracking-[-0.045em] leading-[0.94] text-[12.2vw] sm:text-[11.5vw] lg:text-[10.8vw] whitespace-nowrap select-none">
+            <h1 className="hero-heading w-full text-center font-display font-bold uppercase tracking-[-0.04em] leading-[1.02] py-1 text-[clamp(2.75rem,10.2vw,9.25rem)] whitespace-nowrap select-none">
               HI, I’M ZIED
             </h1>
           </FadeIn>
