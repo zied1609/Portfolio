@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/lib/theme'
 import { I18nProvider } from '@/lib/i18n'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { SiteFooter } from '@/components/layout/SiteFooter'
+import { assetPath } from '@/lib/assetPath'
 
 const onest = Onest({
   subsets: ['latin', 'latin-ext'],
@@ -14,13 +15,55 @@ const onest = Onest({
 })
 
 export const metadata: Metadata = {
-  title: 'Zied Belghith — Senior Product Designer & Design Engineer (AI)',
+  title: 'Zied Belghith (ZX) — Senior Product Designer & Design Engineer (AI)',
   description:
-    'Design that ships. 17 years across 3 continents designing Web, Mobile, SaaS, API Design Systems, and Branding. Based in Montréal, QC.',
+    'ZX · Zied Experience — Design that ships. 17 years across 3 continents designing Web, Mobile, SaaS, API Design Systems, and Branding. Based in Montréal, QC.',
+  icons: {
+    icon: [
+      {
+        url: assetPath('/favicon-light-32.png'),
+        sizes: '32x32',
+        type: 'image/png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: assetPath('/favicon-light-64.png'),
+        sizes: '64x64',
+        type: 'image/png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: assetPath('/favicon-light-192.png'),
+        sizes: '192x192',
+        type: 'image/png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: assetPath('/favicon-dark-32.png'),
+        sizes: '32x32',
+        type: 'image/png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: assetPath('/favicon-dark-64.png'),
+        sizes: '64x64',
+        type: 'image/png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: assetPath('/favicon-dark-192.png'),
+        sizes: '192x192',
+        type: 'image/png',
+        media: '(prefers-color-scheme: dark)',
+      },
+    ],
+    shortcut: [assetPath('/favicon-dark-32.png')],
+    apple: [{ url: assetPath('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
-    title: 'Zied Belghith — Senior Product Designer & Design Engineer (AI)',
+    title: 'Zied Belghith (ZX) — Senior Product Designer & Design Engineer (AI)',
     description:
-      'Web, Mobile, SaaS, Design Systems & Branding. Prototype-first design engineering cutting dev time by up to 60%.',
+      'ZX · Zied Experience — Web, Mobile, SaaS, Design Systems & Branding. Prototype-first design engineering cutting dev time by up to 60%.',
     type: 'website',
   },
 }
