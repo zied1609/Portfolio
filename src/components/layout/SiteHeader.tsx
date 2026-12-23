@@ -141,10 +141,10 @@ export function SiteHeader() {
             {/* Primary CTA (Desktop) */}
             <Link
               href="/contact"
-              className="group hidden sm:inline-flex items-center gap-2 rounded-full bg-foreground pl-4 pr-1.5 py-1.5 text-[13px] font-medium text-background transition-all duration-500 ease-spring hover:bg-accent hover:text-accent-foreground active:scale-[0.98]"
+              className="group hidden sm:inline-flex items-center gap-2 rounded-[18px] bg-foreground pl-4 pr-1.5 py-1.5 text-[13px] font-medium text-background transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-accent hover:text-accent-foreground active:scale-[0.97]"
             >
               <span>{t(uiCopy.nav.cta)}</span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-background/15 transition-transform duration-500 ease-spring group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[12px] bg-background/15 transition-transform duration-300 ease-spring group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight size={13} weight="regular" />
               </span>
             </Link>

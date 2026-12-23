@@ -78,7 +78,15 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         {project.kpis.length > 0 && (
           <section
             aria-label="Project metrics"
-            className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4"
+            className={`mt-10 grid gap-4 ${
+              project.kpis.length === 1
+                ? 'grid-cols-1 sm:grid-cols-2 lg:max-w-md'
+                : project.kpis.length === 2
+                  ? 'grid-cols-2 lg:max-w-2xl'
+                  : project.kpis.length === 3
+                    ? 'grid-cols-2 lg:grid-cols-3'
+                    : 'grid-cols-2 lg:grid-cols-4'
+            }`}
           >
             {project.kpis.map((kpi, idx) => (
               <AnimatedKpi

@@ -88,9 +88,9 @@ function WorkArchiveContent() {
                   aria-selected={isActive}
                   onClick={() => handleSelectFilter(item.key)}
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-300',
+                    'inline-flex items-center gap-2 rounded-[18px] px-4 py-2 text-[13px] font-medium transition-all duration-300',
                     isActive
-                      ? 'bg-foreground text-background'
+                      ? 'bg-[#2563EB] text-white shadow-[0_6px_18px_rgba(37,99,235,0.28)]'
                       : 'bg-surface text-muted ring-1 ring-border hover:text-foreground hover:ring-border-strong'
                   )}
                 >
@@ -98,7 +98,7 @@ function WorkArchiveContent() {
                   <span
                     className={cn(
                       'font-mono text-[10.5px]',
-                      isActive ? 'text-background/70' : 'text-subtle'
+                      isActive ? 'text-white/80' : 'text-subtle'
                     )}
                   >
                     {count}
@@ -114,7 +114,7 @@ function WorkArchiveContent() {
           </p>
         </div>
 
-        {/* Filtered Project Grid */}
+        {/* Filtered Individual Project Grid */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeFilter}
@@ -123,16 +123,19 @@ function WorkArchiveContent() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              'mt-14 grid gap-x-10 gap-y-16',
-              filtered.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
+              'mt-14 grid gap-x-8 gap-y-14',
+              filtered.length === 1
+                ? 'grid-cols-1'
+                : filtered.length === 2
+                  ? 'grid-cols-1 md:grid-cols-2'
+                  : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
             )}
           >
-            {filtered.map((project, index) => (
+            {filtered.map((project) => (
               <ProjectCard
                 key={project.id}
                 project={project}
-                variant={filtered.length === 1 || (activeFilter === 'All' && index === 0) ? 'wide' : 'standard'}
-                className={activeFilter === 'All' && index === 0 ? 'md:col-span-2' : undefined}
+                variant={filtered.length === 1 ? 'wide' : 'standard'}
               />
             ))}
           </motion.div>

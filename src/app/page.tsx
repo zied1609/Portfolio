@@ -15,22 +15,22 @@ import { Reveal } from '@/components/ui/Reveal'
 import { AnimatedKpi } from '@/components/motion/AnimatedKpi'
 import { assetPath } from '@/lib/assetPath'
 
-const brandLogos = [
-  { name: 'Bonjour-santé', src: '/images/logos/bonjour-sante.webp', height: 'h-7' },
-  { name: 'beIN SPORTS', src: '/images/logos/bein.svg', height: 'h-6' },
-  { name: 'Tootelo Innovation', src: '/images/logos/tootelo.webp', height: 'h-7' },
-  { name: 'Bloop360', src: '/images/logos/bloop360.webp', height: 'h-7' },
-  { name: 'FIFA', src: '/images/logos/fifa.svg', height: 'h-6' },
-  { name: 'Coca-Cola', src: '/images/logos/cocacola.svg', height: 'h-7' },
-  { name: 'Orange', src: '/images/logos/orange.svg', height: 'h-6' },
-  { name: 'McCafé / McDonald’s', src: '/images/logos/mcdonalds.svg', height: 'h-6' },
-  { name: 'Sony', src: '/images/logos/sony.svg', height: 'h-5' },
-  { name: 'Apple', src: '/images/logos/apple.svg', height: 'h-6' },
-  { name: 'Shell', src: '/images/logos/shell.svg', height: 'h-7' },
-  { name: 'LG', src: '/images/logos/lg.svg', height: 'h-6' },
-  { name: 'Fanta', src: '/images/logos/fanta.svg', height: 'h-7' },
-  { name: 'Fiat', src: '/images/logos/fiat.svg', height: 'h-6' },
-  { name: 'Western Union', src: '/images/logos/westernunion.svg', height: 'h-6' },
+const brandLogos: { name: string; src: string; height: string; mode: 'color' | 'invert-dark' | 'hue-invert-dark' }[] = [
+  { name: 'Bonjour-santé', src: '/images/logos/bonjour-sante.webp', height: 'h-7', mode: 'color' },
+  { name: 'beIN SPORTS', src: '/images/logos/bein.svg', height: 'h-8', mode: 'color' },
+  { name: 'Tootelo Innovation', src: '/images/logos/tootelo.webp', height: 'h-7', mode: 'hue-invert-dark' },
+  { name: 'Bloop360', src: '/images/logos/bloop360.webp', height: 'h-7', mode: 'hue-invert-dark' },
+  { name: 'FIFA', src: '/images/logos/fifa.svg', height: 'h-10', mode: 'color' },
+  { name: 'Coca-Cola', src: '/images/logos/cocacola.svg', height: 'h-11', mode: 'color' },
+  { name: 'Orange', src: '/images/logos/orange.svg', height: 'h-7', mode: 'color' },
+  { name: 'McCafé / McDonald’s', src: '/images/logos/mcdonalds.svg', height: 'h-7', mode: 'color' },
+  { name: 'Sony', src: '/images/logos/sony.svg', height: 'h-10', mode: 'invert-dark' },
+  { name: 'Apple', src: '/images/logos/apple.svg', height: 'h-7', mode: 'invert-dark' },
+  { name: 'Shell', src: '/images/logos/shell.svg', height: 'h-7', mode: 'color' },
+  { name: 'LG', src: '/images/logos/lg.svg', height: 'h-8', mode: 'color' },
+  { name: 'Fanta', src: '/images/logos/fanta.svg', height: 'h-8', mode: 'color' },
+  { name: 'Fiat', src: '/images/logos/fiat.svg', height: 'h-8', mode: 'color' },
+  { name: 'Western Union', src: '/images/logos/westernunion.svg', height: 'h-10', mode: 'color' },
 ]
 
 export default function HomePage() {
@@ -86,31 +86,38 @@ export default function HomePage() {
           <div className="border-t border-border pt-10 text-center">
             <p className="eyebrow-mono mb-6">{t(uiCopy.sections.trustedBy)}</p>
 
-            <div className="relative mx-auto max-w-5xl overflow-hidden py-2">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-24 bg-gradient-to-r from-background via-background/70 to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-24 bg-gradient-to-l from-background via-background/70 to-transparent"
-              />
-
+            <div
+              className="relative mx-auto max-w-6xl overflow-hidden py-3"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+              }}
+            >
               <div className="animate-logo-marquee flex w-max items-center gap-12 sm:gap-16">
-                {[...brandLogos, ...brandLogos].map((brand, i) => (
-                  <div
-                    key={`${brand.name}-${i}`}
-                    title={brand.name}
-                    className="flex shrink-0 items-center justify-center"
-                  >
-                    <img
-                      src={assetPath(brand.src)}
-                      alt={brand.name}
-                      loading="lazy"
-                      className={`${brand.height} w-auto max-w-[130px] object-contain brightness-0 opacity-60 transition-opacity duration-200 hover:opacity-100 dark:invert dark:opacity-70 dark:hover:opacity-100`}
-                    />
-                  </div>
-                ))}
+                {[...brandLogos, ...brandLogos].map((brand, i) => {
+                  const filterClass =
+                    brand.mode === 'invert-dark'
+                      ? 'dark:invert opacity-85 hover:opacity-100'
+                      : brand.mode === 'hue-invert-dark'
+                        ? 'dark:invert dark:hue-rotate-180 opacity-90 hover:opacity-100'
+                        : 'opacity-90 hover:opacity-100'
+                  return (
+                    <div
+                      key={`${brand.name}-${i}`}
+                      title={brand.name}
+                      className="flex shrink-0 items-center justify-center"
+                    >
+                      <img
+                        src={assetPath(brand.src)}
+                        alt={brand.name}
+                        loading="eager"
+                        className={`${brand.height} w-auto max-w-[140px] object-contain transition-opacity duration-200 ${filterClass}`}
+                      />
+                    </div>
+                  )
+                })}
               </div>
             </div>
           </div>

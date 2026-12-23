@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, DownloadSimple } from '@phosphor-icons/react'
+import { ArrowUpRight } from '@phosphor-icons/react'
 import { useI18n } from '@/lib/i18n'
 import { profile } from '@/data/profile'
 import {
@@ -139,13 +139,13 @@ export function KineticHero() {
           </FadeIn>
         </div>
 
-        {/* Centered Role + Statement */}
-        <FadeIn immediate delay={0.22} y={20} duration={0.65} className="mt-6 sm:mt-7 max-w-2xl">
-          <div className="space-y-2.5 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+        {/* Centered Role + Statement — Enlarged for Effortless Readability */}
+        <FadeIn immediate delay={0.22} y={20} duration={0.65} className="mt-6 sm:mt-8 max-w-3xl">
+          <div className="space-y-3 text-center">
+            <p className="font-mono text-[13px] sm:text-[15px] font-medium uppercase tracking-[0.12em] text-accent">
               {t(profile.role)} · Design that ships.
             </p>
-            <p className="text-[15px] sm:text-[17px] leading-[1.6] text-muted font-normal">
+            <p className="text-[18px] sm:text-[21px] leading-[1.55] text-foreground/85 font-normal">
               {lang === 'en'
                 ? '17 years across 3 continents crafting AI-integrated SaaS, web & mobile products, global broadcast identities, and award-winning brand campaigns.'
                 : '17 ans sur 3 continents à concevoir des plateformes SaaS IA, produits web & mobiles, identités broadcast mondiales et campagnes de marque primées.'}
@@ -153,29 +153,13 @@ export function KineticHero() {
           </div>
         </FadeIn>
 
-        {/* Centered CTA Row Directly Below Statement */}
+        {/* Centered Primary CTA Directly Below Statement */}
         <FadeIn immediate delay={0.34} y={20} duration={0.65} className="mt-7">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/contact" className="btn-kinetic">
               <span>{lang === 'en' ? 'Contact Me' : 'Me Contacter'}</span>
               <ArrowUpRight size={15} weight="regular" />
             </Link>
-
-            <Link href="/work" className="group btn-secondary">
-              <span>{lang === 'en' ? 'UX & Product Work' : 'Projets UX & Produit'}</span>
-              <span className="btn-icon-nest-subtle">
-                <ArrowUpRight size={15} weight="regular" />
-              </span>
-            </Link>
-
-            <a
-              href={profile.cvFiles[lang]}
-              download
-              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[13px] font-medium text-muted transition-colors hover:text-accent"
-            >
-              <DownloadSimple size={15} weight="regular" />
-              <span>CV</span>
-            </a>
           </div>
         </FadeIn>
       </div>
@@ -232,16 +216,19 @@ export function KineticHero() {
           </div>
         </div>
 
-        {/* Subtle Caption Below Marquee */}
-        <div className="container-editorial mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-subtle">
-          <span>
+        {/* View All Projects CTA Centered Directly Under the Gallery */}
+        <div className="container-editorial mt-7 flex flex-col items-center justify-center gap-3 text-center">
+          <Link href="/work" className="group btn-secondary">
+            <span>{lang === 'en' ? 'View all projects' : 'Voir tous les projets'}</span>
+            <span className="btn-icon-nest-subtle">
+              <ArrowUpRight size={15} weight="regular" />
+            </span>
+          </Link>
+          <p className="text-[11.5px] font-mono text-subtle">
             {lang === 'en'
               ? `All ${allMarqueeProjects.length} portfolio works — hover to pause, click any project to explore`
               : `Les ${allMarqueeProjects.length} projets du portfolio — survolez pour mettre en pause, cliquez pour explorer`}
-          </span>
-          <span>
-            {lang === 'en' ? 'Scroll to shift rows ↔' : 'Scrollez pour animer les rangées ↔'}
-          </span>
+          </p>
         </div>
       </FadeIn>
     </section>
