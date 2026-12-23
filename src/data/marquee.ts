@@ -14,7 +14,6 @@ const internalSlugMap: Record<string, { slug: string; category: string }> = {
   'bonjour-sante': { slug: 'bonjour-sante', category: 'Web & AI Health' },
   bloop360: { slug: 'bloop360', category: 'HR SaaS' },
   otokee: { slug: 'otokee', category: 'Web Marketplace' },
-  'property-finder-website': { slug: 'property-finder', category: 'Web UX' },
   'bein-connect-user-interface': { slug: 'bein-connect', category: 'Mobile OTT' },
   'tod-user-interface': { slug: 'tod-ui-system', category: 'Design System' },
   'tod-branding': { slug: 'tod-branding', category: 'Brand Identity' },

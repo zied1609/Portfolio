@@ -62,7 +62,6 @@ export const profile = {
     'Tootelo Innovation',
     'beIN Media Group',
     'TOD Streaming',
-    'Property Finder',
     'Bloop360',
     'Otokee',
     'FIFA World Cup 2022',

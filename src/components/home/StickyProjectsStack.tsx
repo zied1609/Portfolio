@@ -66,7 +66,7 @@ const stackedProjects: StackedProjectData[] = [
       fr: 'Marketplace éditoriale et identité visuelle pour voitures classiques',
     },
     leftTop: '/images/projects/otokee-1.webp',
-    leftBottom: '/images/projects/property-finder-hero.webp',
+    leftBottom: '/images/projects/mobile-app-hero.webp',
     rightMain: '/images/projects/otokee-hero.webp',
   },
   {
@@ -208,9 +208,9 @@ export function StickyProjectsStack() {
             variant="dark"
             delay={0}
             item={{
-              value: 14,
-              label: lang === 'en' ? 'Case studies & archives' : 'Études de cas & archives',
-              detail: lang === 'en' ? '100% WebP high-res boards' : '100 % planches HD WebP',
+              value: projects.length,
+              label: lang === 'en' ? 'Standalone project pages' : 'Pages projets individuelles',
+              detail: lang === 'en' ? '100% HD WebP boards' : '100 % planches HD WebP',
               barPercent: 95,
             }}
           />
@@ -218,8 +218,8 @@ export function StickyProjectsStack() {
             variant="dark"
             delay={0.08}
             item={{
-              value: 37,
-              label: lang === 'en' ? 'Shipped portfolio works' : 'Projets livrés',
+              value: 36,
+              label: lang === 'en' ? 'Marquee portfolio works' : 'Projets en vitrine',
               detail: lang === 'en' ? 'Platforms, OTT, Brand & 360°' : 'Plateformes, OTT, Marque & 360°',
               barPercent: 90,
             }}
