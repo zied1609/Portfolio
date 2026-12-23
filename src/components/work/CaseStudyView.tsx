@@ -99,6 +99,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                   suffix: kpi.suffix,
                   decimals: kpi.decimals,
                   label: t(kpi.label),
+                  detail: kpi.detail ? t(kpi.detail) : undefined,
                   barPercent: kpi.barPercent,
                 }}
               />

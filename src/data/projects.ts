@@ -9,6 +9,7 @@ export interface ProjectKpi {
   suffix?: string
   decimals?: number
   label: LocalizedText
+  detail?: LocalizedText
   barPercent?: number
 }
 
@@ -73,10 +74,36 @@ const rawProjects: Project[] = [
       fr: 'Diagnostic du churn via Clarity & PostHog, tokens encodés en skills Claude Code et prototypage direct dans le dépôt GitHub.',
     },
     kpis: [
-      { value: 3.5, decimals: 1, suffix: 'M+', label: { en: 'Annual users', fr: 'Utilisateurs / an' }, barPercent: 95 },
-      { value: 60, prefix: '-', suffix: '%', label: { en: 'Dev time saved', fr: 'Temps de dev' }, barPercent: 86 },
-      { value: 25, prefix: 'Law ', label: { en: 'Quebec privacy', fr: 'Conformité QC' }, barPercent: 100 },
-      { value: 100, suffix: '%', label: { en: 'Human checkpoints', fr: 'Contrôle humain' }, barPercent: 100 },
+      {
+        value: 3.5,
+        decimals: 1,
+        suffix: 'M+',
+        label: { en: 'Annual Québec users', fr: 'Utilisateurs / an au Québec' },
+        detail: { en: 'bonjour-sante.ca platform', fr: 'Plateforme bonjour-sante.ca' },
+        barPercent: 96,
+      },
+      {
+        value: 1000,
+        suffix: '+',
+        label: { en: 'Partner clinics', fr: 'Cliniques partenaires' },
+        detail: { en: '3,000+ physicians & specialists', fr: '3 000+ médecins & spécialistes' },
+        barPercent: 92,
+      },
+      {
+        value: 41,
+        suffix: '%',
+        label: { en: 'bonsAi triage redirection', fr: 'Orientation IA bonsAi' },
+        detail: { en: 'Faster care via nurse/pharmacist', fr: 'Orientation rapide infirmière/pharmacien' },
+        barPercent: 84,
+      },
+      {
+        value: 60,
+        prefix: '-',
+        suffix: '%',
+        label: { en: 'Dev time saved', fr: 'Temps de dev réduit' },
+        detail: { en: 'Prototype-first in real GitHub repo', fr: 'Prototype-first dans le vrai GitHub' },
+        barPercent: 88,
+      },
     ],
     deliverables: [
       { en: 'Responsive Web Platform Redesign', fr: 'Refonte Web Responsive' },
@@ -90,6 +117,7 @@ const rawProjects: Project[] = [
       '/images/projects/bonjour-sante-1.webp',
       '/images/projects/bonjour-sante-2.webp',
     ],
+    liveUrl: 'https://bonjour-sante.ca',
     featured: true,
     featuredSpan: 'wide',
     order: 1,
@@ -123,9 +151,35 @@ const rawProjects: Project[] = [
       fr: 'Cartes analytiques modulaires, hiérarchie chromatique posée et composants data-viz réutilisables.',
     },
     kpis: [
-      { value: 360, suffix: '°', label: { en: 'Peer feedback loop', fr: 'Boucle 360°' }, barPercent: 92 },
-      { value: 4, suffix: '+', label: { en: 'Role permission tiers', fr: 'Niveaux de rôles' }, barPercent: 80 },
-      { value: 100, suffix: '%', label: { en: 'Modular SaaS tokens', fr: 'Tokens SaaS' }, barPercent: 100 },
+      {
+        value: 360,
+        suffix: '°',
+        label: { en: 'Continuous peer feedback', fr: 'Rétroaction continue 360°' },
+        detail: { en: 'Early burnout & RPS prevention', fr: 'Prévention précoce des RPS' },
+        barPercent: 94,
+      },
+      {
+        value: 27,
+        prefix: 'Law ',
+        label: { en: 'Québec compliance', fr: 'Conformité Loi 27' },
+        detail: { en: 'CNESST psychosocial risk tracking', fr: 'Suivi risques psychosociaux CNESST' },
+        barPercent: 100,
+      },
+      {
+        value: 4,
+        suffix: '+',
+        label: { en: 'Role permission tiers', fr: 'Niveaux de rôles' },
+        detail: { en: 'Microsoft Entra & Marketplace app', fr: 'Certifié Microsoft Entra & Marketplace' },
+        barPercent: 86,
+      },
+      {
+        value: 60,
+        prefix: '-',
+        suffix: '%',
+        label: { en: 'UI delivery time', fr: 'Temps de livraison UI' },
+        detail: { en: 'Tokenized SaaS system & code proto', fr: 'Design system & prototypes code' },
+        barPercent: 88,
+      },
     ],
     deliverables: [
       { en: 'Multi-Role HR Dashboards & Data Viz', fr: 'Dashboards RH Multirôles & Data Viz' },
@@ -170,9 +224,34 @@ const rawProjects: Project[] = [
       fr: 'Cadre monochrome épuré laissant la photographie porter l’émotion, soutenu par des filtres directs.',
     },
     kpis: [
-      { value: 2, suffix: '×', label: { en: 'Desktop & Mobile UX', fr: 'UX Desktop & Mobile' }, barPercent: 85 },
-      { value: 12, suffix: '+', label: { en: 'Marque directories', fr: 'Constructeurs clés' }, barPercent: 78 },
-      { value: 100, suffix: '%', label: { en: 'Brand + Web system', fr: 'Système Marque + Web' }, barPercent: 100 },
+      {
+        value: 6,
+        suffix: '+',
+        label: { en: 'Multi-currency markets', fr: 'Devises & marchés' },
+        detail: { en: 'QAR · USD · EUR · AED · SAR · KWD', fr: 'QAR · USD · EUR · AED · SAR · KWD' },
+        barPercent: 90,
+      },
+      {
+        value: 6,
+        suffix: '+',
+        label: { en: 'Partner showrooms', fr: 'Showrooms partenaires' },
+        detail: { en: 'Doha · Lusail · Al Rayyan (Qatar)', fr: 'Doha · Lusail · Al Rayyan (Qatar)' },
+        barPercent: 85,
+      },
+      {
+        value: 12,
+        suffix: '+',
+        label: { en: 'Luxury & classic marques', fr: 'Constructeurs prestige' },
+        detail: { en: 'Bugatti · Ferrari · Porsche · Rolls-Royce', fr: 'Bugatti · Ferrari · Porsche · Rolls-Royce' },
+        barPercent: 92,
+      },
+      {
+        value: 2,
+        suffix: '×',
+        label: { en: 'Desktop & Mobile UX', fr: 'UX Desktop & Mobile' },
+        detail: { en: 'Comparator, alerts & seller flows', fr: 'Comparateur, alertes & vendeurs' },
+        barPercent: 95,
+      },
     ],
     deliverables: [
       { en: 'Responsive Marketplace UX/UI', fr: 'UX/UI Marketplace Responsive' },
@@ -183,6 +262,7 @@ const rawProjects: Project[] = [
     tools: ['Figma', 'Adobe Creative Cloud', 'Design Systems'],
     heroImage: '/images/projects/otokee-hero.webp',
     galleryImages: ['/images/projects/otokee-1.webp'],
+    liveUrl: 'https://otokee.com',
     featured: true,
     featuredSpan: 'half',
     order: 3,
@@ -216,9 +296,33 @@ const rawProjects: Project[] = [
       fr: 'Tokens sémantiques pour surfaces sombres, niveaux de contraste et cartes modulaires direct / VOD.',
     },
     kpis: [
-      { value: 4, label: { en: 'Platforms (iOS/Android/Web/TV)', fr: 'Plateformes (iOS/Android/Web/TV)' }, barPercent: 100 },
-      { value: 2, label: { en: 'LTR & RTL native', fr: 'LTR & RTL natif' }, barPercent: 90 },
-      { value: 1, prefix: '0→', suffix: '', label: { en: 'Built from scratch', fr: 'Lancé de zéro' }, barPercent: 95 },
+      {
+        value: 5,
+        suffix: 'M+',
+        label: { en: 'Google Play downloads', fr: 'Téléchargements Google Play' },
+        detail: { en: 'TOD by beIN Android app', fr: 'Application Android TOD by beIN' },
+        barPercent: 95,
+      },
+      {
+        value: 24,
+        label: { en: 'MENA countries live', fr: 'Pays MENA couverts' },
+        detail: { en: 'Middle East & North Africa OTT', fr: 'Streaming OTT Moyen-Orient & Afrique du Nord' },
+        barPercent: 96,
+      },
+      {
+        value: 4,
+        label: { en: 'Connected platforms', fr: 'Plateformes connectées' },
+        detail: { en: 'iOS · Android · Web · Smart TV (4K)', fr: 'iOS · Android · Web · Smart TV (4K)' },
+        barPercent: 100,
+      },
+      {
+        value: 1,
+        prefix: '0→',
+        suffix: '',
+        label: { en: 'Built from scratch', fr: 'Système conçu de zéro' },
+        detail: { en: 'Native LTR & RTL token architecture', fr: 'Architecture tokens LTR & RTL native' },
+        barPercent: 94,
+      },
     ],
     deliverables: [
       { en: 'Cross-Platform Streaming UI', fr: 'UI Streaming Multi-Plateformes' },
@@ -232,6 +336,7 @@ const rawProjects: Project[] = [
       '/images/boards/tod-tod-user-interface.webp',
       '/images/projects/tod-ui-1.webp',
     ],
+    liveUrl: 'https://www.tod.tv',
     featured: true,
     featuredSpan: 'wide',
     order: 4,
@@ -265,9 +370,33 @@ const rawProjects: Project[] = [
       fr: 'Indicateurs de direct à fort contraste, surfaces sombres dédiées et navigation rapide vers la lecture.',
     },
     kpis: [
-      { value: 2, label: { en: 'iOS & Android platforms', fr: 'Plateformes iOS & Android' }, barPercent: 90 },
-      { value: 24, suffix: '/7', label: { en: 'Live sports & VOD', fr: 'Direct sport & VOD' }, barPercent: 100 },
-      { value: 100, suffix: '%', label: { en: 'Brand alignment', fr: 'Cohérence marque' }, barPercent: 100 },
+      {
+        value: 10,
+        suffix: 'M+',
+        label: { en: 'Google Play downloads', fr: 'Téléchargements Google Play' },
+        detail: { en: 'beIN CONNECT (MENA) mobile app', fr: 'Application mobile beIN CONNECT (MENA)' },
+        barPercent: 98,
+      },
+      {
+        value: 24,
+        label: { en: 'MENA countries served', fr: 'Pays MENA desservis' },
+        detail: { en: 'iOS, Android, Web & Chromecast/AirPlay', fr: 'iOS, Android, Web & Chromecast/AirPlay' },
+        barPercent: 95,
+      },
+      {
+        value: 40,
+        suffix: '+',
+        label: { en: 'Live HD & 4K channels', fr: 'Chaînes HD & 4K en direct' },
+        detail: { en: '24/7 sports, movies & VOD', fr: 'Sport en direct, cinéma & VOD 24/7' },
+        barPercent: 92,
+      },
+      {
+        value: 55,
+        suffix: 'M+',
+        label: { en: 'beIN global subscribers', fr: 'Abonnés mondiaux beIN' },
+        detail: { en: 'beIN MEDIA GROUP ecosystem', fr: 'Écosystème beIN MEDIA GROUP' },
+        barPercent: 100,
+      },
     ],
     deliverables: [
       { en: 'Mobile UI Redesign (iOS & Android)', fr: 'Refonte UI Mobile (iOS & Android)' },
@@ -310,9 +439,32 @@ const rawProjects: Project[] = [
       fr: 'Logotype géométrique fort, palette à fort contraste et règles typographiques pensées pour l’écran.',
     },
     kpis: [
-      { value: 14, suffix: 'k px', label: { en: 'Full brand book board', fr: 'Planche brand book' }, barPercent: 95 },
-      { value: 4, label: { en: 'Screen ecosystems', fr: 'Écosystèmes écrans' }, barPercent: 90 },
-      { value: 100, suffix: '%', label: { en: '0→1 identity system', fr: 'Identité créée de zéro' }, barPercent: 100 },
+      {
+        value: 5,
+        suffix: 'M+',
+        label: { en: 'App downloads', fr: 'Téléchargements app' },
+        detail: { en: 'TOD by beIN on Google Play', fr: 'TOD by beIN sur Google Play' },
+        barPercent: 95,
+      },
+      {
+        value: 24,
+        label: { en: 'MENA launch countries', fr: 'Pays de lancement MENA' },
+        detail: { en: 'Regional OTT brand rollout', fr: 'Déploiement de marque OTT régional' },
+        barPercent: 96,
+      },
+      {
+        value: 4,
+        label: { en: 'Screen ecosystems', fr: 'Écosystèmes écrans' },
+        detail: { en: 'iOS · Android · Web · Smart TV', fr: 'iOS · Android · Web · Smart TV' },
+        barPercent: 92,
+      },
+      {
+        value: 14,
+        suffix: 'k px',
+        label: { en: 'Master brand book', fr: 'Planche brand book' },
+        detail: { en: '0→1 visual & motion identity', fr: 'Identité visuelle & motion 0→1' },
+        barPercent: 100,
+      },
     ],
     deliverables: [
       { en: 'Logo System & Brand Architecture', fr: 'Logotype & Architecture de Marque' },
@@ -355,9 +507,32 @@ const rawProjects: Project[] = [
       fr: 'Dévoilement progressif des filtres, vue combinée carte/liste et fiches standardisées.',
     },
     kpis: [
-      { value: 22, label: { en: 'Designed UX screens', fr: 'Écrans UX conçus' }, barPercent: 88 },
-      { value: 2, label: { en: 'Synchronized Map + List', fr: 'Vue Carte + Liste' }, barPercent: 90 },
-      { value: 100, suffix: '%', label: { en: 'End-to-end UX process', fr: 'Processus UX complet' }, barPercent: 100 },
+      {
+        value: 3,
+        suffix: 'M+',
+        label: { en: 'Monthly portal visits', fr: 'Visites mensuelles portail' },
+        detail: { en: 'Property Finder UAE/Qatar benchmark', fr: 'Benchmark Property Finder ÉAU/Qatar' },
+        barPercent: 94,
+      },
+      {
+        value: 6,
+        label: { en: 'MENA markets studied', fr: 'Marchés MENA étudiés' },
+        detail: { en: 'UAE · Qatar · KSA · Egypt · Bahrain', fr: 'ÉAU · Qatar · Arabie · Égypte · Bahreïn' },
+        barPercent: 86,
+      },
+      {
+        value: 22,
+        label: { en: 'Designed UX screens', fr: 'Écrans UX conçus' },
+        detail: { en: 'Synchronized Map + List search UX', fr: 'Recherche synchronisée Carte + Liste' },
+        barPercent: 92,
+      },
+      {
+        value: 8,
+        suffix: ' min',
+        label: { en: 'Avg. session benchmark', fr: 'Durée moyenne session' },
+        detail: { en: 'High-intent property comparison', fr: 'Comparaison immobilière forte intention' },
+        barPercent: 88,
+      },
     ],
     deliverables: [
       { en: 'UX Research, Personas & Flows', fr: 'Recherche UX, Personas & Flux' },
@@ -403,9 +578,31 @@ const rawProjects: Project[] = [
       fr: 'Personas, parcours utilisateurs, wireframes itératifs et système de composants SaaS clair.',
     },
     kpis: [
-      { value: 21, label: { en: 'Case study screens', fr: 'Écrans d’étude de cas' }, barPercent: 86 },
-      { value: 5, label: { en: 'Core hiring flows', fr: 'Parcours recrutement' }, barPercent: 85 },
-      { value: 100, suffix: '%', label: { en: 'Research-backed UX', fr: 'UX guidé recherche' }, barPercent: 100 },
+      {
+        value: 21,
+        label: { en: 'Case study screens', fr: 'Écrans d’étude de cas' },
+        detail: { en: 'Research, wireframes & high-fi UI', fr: 'Recherche, wireframes & UI haute fidélité' },
+        barPercent: 90,
+      },
+      {
+        value: 5,
+        label: { en: 'Core hiring flows', fr: 'Parcours recrutement' },
+        detail: { en: 'Discovery, match, apply & tracking', fr: 'Recherche, matching, candidature & suivi' },
+        barPercent: 88,
+      },
+      {
+        value: 3,
+        label: { en: 'Steps to apply', fr: 'Étapes pour postuler' },
+        detail: { en: 'Eliminating repetitive form friction', fr: 'Suppression des formulaires répétitifs' },
+        barPercent: 94,
+      },
+      {
+        value: 100,
+        suffix: '%',
+        label: { en: 'Research-backed UX', fr: 'UX validé recherche' },
+        detail: { en: 'Personas, journeys & usability tests', fr: 'Personas, parcours & tests utilisateurs' },
+        barPercent: 100,
+      },
     ],
     deliverables: [
       { en: 'UX Research & Journey Mapping', fr: 'Recherche UX & Parcours' },
@@ -450,9 +647,31 @@ const rawProjects: Project[] = [
       fr: 'Cartes de menu visuelles, feuilles progressives, récapitulatif persistant et paiement épuré.',
     },
     kpis: [
-      { value: 22, label: { en: 'Mobile screens & flows', fr: 'Écrans & flux mobiles' }, barPercent: 88 },
-      { value: 3, label: { en: 'Taps to checkout', fr: 'Étapes vers paiement' }, barPercent: 92 },
-      { value: 100, suffix: '%', label: { en: 'Usability tested', fr: 'Testé utilisateurs' }, barPercent: 100 },
+      {
+        value: 22,
+        label: { en: 'Mobile screens & flows', fr: 'Écrans & flux mobiles' },
+        detail: { en: 'End-to-end iOS & Android prototype', fr: 'Prototype complet iOS & Android' },
+        barPercent: 90,
+      },
+      {
+        value: 3,
+        label: { en: 'Taps to checkout', fr: 'Étapes vers paiement' },
+        detail: { en: 'Fast one-handed order completion', fr: 'Commande rapide à une main' },
+        barPercent: 95,
+      },
+      {
+        value: 1,
+        label: { en: 'Thumb-zone ergonomics', fr: 'Ergonomie à une main' },
+        detail: { en: 'Progressive customization sheets', fr: 'Personnalisation progressive fluide' },
+        barPercent: 92,
+      },
+      {
+        value: 100,
+        suffix: '%',
+        label: { en: 'Usability tested', fr: 'Testé utilisateurs' },
+        detail: { en: 'Validated cart & payment clarity', fr: 'Clarté panier & paiement validée' },
+        barPercent: 100,
+      },
     ],
     deliverables: [
       { en: 'Mobile UX Research & Usability', fr: 'Recherche UX & Tests Mobile' },
@@ -495,9 +714,26 @@ const rawProjects: Project[] = [
       fr: 'Grille broadcast stricte et contrastes pensés directement autour des contraintes Vizrt.',
     },
     kpis: [
-      { value: 24, suffix: '/7', label: { en: 'Live news broadcast', fr: 'Diffusion continue' }, barPercent: 100 },
-      { value: 3, label: { en: 'Languages (AR/EN/FR)', fr: 'Langues (AR/EN/FR)' }, barPercent: 90 },
-      { value: 100, suffix: '%', label: { en: 'Vizrt real-time specs', fr: 'Specs temps réel Vizrt' }, barPercent: 100 },
+      {
+        value: 55,
+        suffix: 'M+',
+        label: { en: 'Global beIN subscribers', fr: 'Abonnés mondiaux beIN' },
+        detail: { en: '43+ countries across 5 continents', fr: '43+ pays sur 5 continents' },
+        barPercent: 100,
+      },
+      {
+        value: 24,
+        suffix: '/7',
+        label: { en: 'Live news broadcast', fr: 'Diffusion continue 24/7' },
+        detail: { en: 'Real-time Vizrt ticker & banners', fr: 'Bandeaux & synthés temps réel Vizrt' },
+        barPercent: 96,
+      },
+      {
+        value: 3,
+        label: { en: 'Broadcast languages', fr: 'Langues d’antenne' },
+        detail: { en: 'Arabic · English · French', fr: 'Arabe · Anglais · Français' },
+        barPercent: 90,
+      },
     ],
     deliverables: [
       { en: 'Channel Identity & Broadcast UI', fr: 'Identité Chaîne & UI Broadcast' },
@@ -544,8 +780,19 @@ const rawProjects: Project[] = [
       fr: 'Codage couleur modulaire, hiérarchie typographique rigoureuse et gabarits broadcast évolutifs.',
     },
     kpis: [
-      { value: 4, suffix: '+', label: { en: 'Channel universes', fr: 'Univers de chaînes' }, barPercent: 90 },
-      { value: 100, suffix: '%', label: { en: 'Brand cohesion', fr: 'Cohérence marque' }, barPercent: 100 },
+      {
+        value: 40,
+        suffix: '+',
+        label: { en: 'HD & 4K MENA channels', fr: 'Chaînes HD & 4K MENA' },
+        detail: { en: 'Sports, series, cinema & gourmet', fr: 'Sport, séries, cinéma & gourmet' },
+        barPercent: 95,
+      },
+      {
+        value: 24,
+        label: { en: 'MENA countries on air', fr: 'Pays MENA diffusés' },
+        detail: { en: '55M+ global beIN subscribers', fr: '55 M+ abonnés mondiaux beIN' },
+        barPercent: 98,
+      },
     ],
     deliverables: [
       { en: 'Multi-Channel Visual Identity System', fr: 'Système d’Identité Multi-Chaînes' },
@@ -587,8 +834,20 @@ const rawProjects: Project[] = [
       fr: 'Grille géométrique unique, ratios de verrouillage précis et règles de contraste TV, digital et print.',
     },
     kpis: [
-      { value: 2017, label: { en: 'Global brand relaunch', fr: 'Relancement global' }, barPercent: 95 },
-      { value: 3, label: { en: 'AR · EN · FR lockups', fr: 'Versions AR · EN · FR' }, barPercent: 92 },
+      {
+        value: 43,
+        suffix: '+',
+        label: { en: 'Countries worldwide', fr: 'Pays dans le monde' },
+        detail: { en: '5 continents · 9 languages', fr: '5 continents · 9 langues' },
+        barPercent: 96,
+      },
+      {
+        value: 55,
+        suffix: 'M+',
+        label: { en: 'Global subscribers', fr: 'Abonnés mondiaux' },
+        detail: { en: 'Unified master logothèque', fr: 'Logothèque maîtresse unifiée' },
+        barPercent: 100,
+      },
     ],
     deliverables: [
       { en: 'Master Channel Logothèque', fr: 'Logothèque Maîtresse' },
@@ -630,8 +889,19 @@ const rawProjects: Project[] = [
       fr: 'Compositions photographiques dynamiques structurées par une typographie forte et des gabarits modulaires.',
     },
     kpis: [
-      { value: 100, suffix: 'M+', label: { en: 'Broadcast viewers reached', fr: 'Téléspectateurs touchés' }, barPercent: 100 },
-      { value: 64, label: { en: 'Tournament matches covered', fr: 'Matchs couverts' }, barPercent: 95 },
+      {
+        value: 121,
+        suffix: 'M+',
+        label: { en: 'Digital tournament views', fr: 'Vues digitales tournoi' },
+        detail: { en: 'beIN official World Cup 2018 report', fr: 'Rapport officiel beIN Mondial 2018' },
+        barPercent: 98,
+      },
+      {
+        value: 24,
+        label: { en: 'MENA countries live', fr: 'Pays MENA en direct' },
+        detail: { en: 'All 64 FIFA World Cup matches', fr: 'Les 64 matchs de la Coupe du Monde' },
+        barPercent: 95,
+      },
     ],
     deliverables: [
       { en: 'FIFA World Cup 2018 Key Visuals', fr: 'Key Visuals Coupe du Monde 2018' },
@@ -888,8 +1158,21 @@ const rawProjects: Project[] = [
       fr: 'Direction portrait à fort contraste ancrée sur le logotype TOD et sa palette jaune/obsidienne.',
     },
     kpis: [
-      { value: 15, suffix: '+', label: { en: 'MENA launch markets', fr: 'Marchés MENA' }, barPercent: 92 },
-      { value: 360, suffix: '°', label: { en: 'OOH, Digital & In-App', fr: 'Affichage, Digital & App' }, barPercent: 95 },
+      {
+        value: 5,
+        suffix: 'M+',
+        label: { en: 'TOD app downloads', fr: 'Téléchargements app TOD' },
+        detail: { en: 'Google Play MENA streaming launch', fr: 'Lancement streaming MENA Google Play' },
+        barPercent: 95,
+      },
+      {
+        value: 5.4,
+        decimals: 1,
+        suffix: 'B',
+        label: { en: 'World Cup 2022 views', fr: 'Vues Mondial 2022' },
+        detail: { en: 'beIN MENA cumulative audience', fr: 'Audience cumulée beIN MENA' },
+        barPercent: 100,
+      },
     ],
     deliverables: [
       { en: 'TOD × David Beckham Key Visuals', fr: 'Key Visuals TOD × David Beckham' },
@@ -931,8 +1214,20 @@ const rawProjects: Project[] = [
       fr: 'Mise en scène cinématographique des écrans en situation réelle, cadrée par les codes jaunes TOD en arabe et en anglais.',
     },
     kpis: [
-      { value: 4, label: { en: 'Connected devices featured', fr: 'Écrans mis en scène' }, barPercent: 90 },
-      { value: 2, label: { en: 'Arabic & English rollout', fr: 'Déploiement AR & EN' }, barPercent: 95 },
+      {
+        value: 24,
+        label: { en: 'MENA countries live', fr: 'Pays MENA couverts' },
+        detail: { en: '5M+ TOD Google Play downloads', fr: '5 M+ téléchargements TOD Google Play' },
+        barPercent: 95,
+      },
+      {
+        value: 1.1,
+        decimals: 1,
+        suffix: 'B',
+        label: { en: 'beIN digital video views', fr: 'Vues vidéo digitales beIN' },
+        detail: { en: 'World Cup 2022 streaming cycle', fr: 'Cycle streaming Coupe du Monde 2022' },
+        barPercent: 98,
+      },
     ],
     deliverables: [
       { en: '360° Launch Campaign Key Visuals', fr: 'Key Visuals Campagne de Lancement' },
