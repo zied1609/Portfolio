@@ -9,6 +9,7 @@ import { useTheme } from '@/lib/theme'
 import { useI18n } from '@/lib/i18n'
 import { uiCopy } from '@/data/copy'
 import { profile } from '@/data/profile'
+import { assetPath } from '@/lib/assetPath'
 import { cn } from '@/lib/cn'
 
 export function SiteHeader() {
@@ -54,15 +55,22 @@ export function SiteHeader() {
         )}
       >
         <div className="container-editorial flex h-[72px] items-center justify-between gap-4">
-          {/* Wordmark */}
+          {/* Brand Logo: ZX (Zied Experience) */}
           <Link
             href="/"
-            className="group inline-flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-[-0.03em] text-foreground transition-colors"
+            aria-label="ZX — Zied Belghith (Zied Experience)"
+            title="ZX — Zied Belghith (Zied Experience)"
+            className="group inline-flex items-center gap-2 transition-opacity duration-200 hover:opacity-80"
           >
-            <span>Zied Belghith</span>
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125"
-              aria-hidden="true"
+            <img
+              src={assetPath('/images/brand/zx-logo-black.png')}
+              alt="ZX — Zied Experience"
+              className="block h-6 sm:h-[26px] w-auto dark:hidden"
+            />
+            <img
+              src={assetPath('/images/brand/zx-logo-white.png')}
+              alt="ZX — Zied Experience"
+              className="hidden h-6 sm:h-[26px] w-auto dark:block"
             />
           </Link>
 

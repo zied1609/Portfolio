@@ -49,8 +49,19 @@ export default function AboutPage() {
       <div className="container-editorial">
         {/* Intro Header */}
         <section className="max-w-4xl space-y-7">
-          <p className="eyebrow-mono text-accent">{t(uiCopy.about.eyebrow)}</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="eyebrow-mono text-accent">
+              {profile.name} · ZX (Zied Experience)
+            </p>
+            <span className="text-border-strong">/</span>
+            <p className="eyebrow-mono text-subtle">{t(uiCopy.about.eyebrow)}</p>
+          </div>
           <h1 className="display-page text-foreground">{t(uiCopy.about.title)}</h1>
+          <p className="font-display text-[19px] sm:text-[21px] font-medium tracking-[-0.015em] text-foreground/90">
+            {lang === 'en'
+              ? `${profile.name} — Senior Product Designer & Design Engineer (AI), founder of ZX (Zied Experience).`
+              : `${profile.name} — Senior Product Designer & Design Engineer (IA), créateur de ZX (Zied Experience).`}
+          </p>
 
           <div className="grid grid-cols-1 gap-6 pt-2 md:grid-cols-2">
             <p className="text-[16px] leading-[1.7] text-muted">{t(uiCopy.about.bio1)}</p>

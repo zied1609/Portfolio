@@ -7,6 +7,7 @@ import { useI18n } from '@/lib/i18n'
 import { profile } from '@/data/profile'
 import { uiCopy } from '@/data/copy'
 import { disciplineMeta } from '@/data/projects'
+import { assetPath } from '@/lib/assetPath'
 
 export function SiteFooter() {
   const { lang, t } = useI18n()
@@ -19,10 +20,20 @@ export function SiteFooter() {
           <div className="md:col-span-5 space-y-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.03em] text-foreground"
+              aria-label="ZX — Zied Belghith (Zied Experience)"
+              title="ZX — Zied Belghith (Zied Experience)"
+              className="inline-flex items-center gap-3 transition-opacity duration-200 hover:opacity-80"
             >
-              <span>{profile.name}</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              <img
+                src={assetPath('/images/brand/zx-logo-black.png')}
+                alt="ZX — Zied Experience"
+                className="block h-7 w-auto dark:hidden"
+              />
+              <img
+                src={assetPath('/images/brand/zx-logo-white.png')}
+                alt="ZX — Zied Experience"
+                className="hidden h-7 w-auto dark:block"
+              />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {t(uiCopy.footer.tagline)}
