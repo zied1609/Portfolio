@@ -50,11 +50,11 @@ export default function AboutPage() {
         {/* Intro Header */}
         <section className="max-w-4xl space-y-7">
           <div className="flex flex-wrap items-center gap-2.5">
-            <p className="eyebrow-mono text-accent">
+            <p className="eyebrow-mono !text-[15px] text-accent">
               {profile.name} · ZX (Zied Experience)
             </p>
-            <span className="text-border-strong">/</span>
-            <p className="eyebrow-mono text-subtle">{t(uiCopy.about.eyebrow)}</p>
+            <span className="text-[15px] text-border-strong">/</span>
+            <p className="eyebrow-mono !text-[15px] text-subtle">{t(uiCopy.about.eyebrow)}</p>
           </div>
           <h1 className="display-page text-foreground">{t(uiCopy.about.title)}</h1>
           <p className="font-display text-[19px] sm:text-[21px] font-medium tracking-[-0.015em] text-foreground/90">
@@ -159,7 +159,7 @@ export default function AboutPage() {
             {profile.skillGroups.map((group) => (
               <div
                 key={group.title.en}
-                className="rounded-[1.5rem] bg-surface p-6 ring-1 ring-border space-y-4"
+                className="rounded-[1.5rem] bg-surface p-6 space-y-4"
               >
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                   {t(group.title)}
@@ -182,7 +182,7 @@ export default function AboutPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
             {/* Awards */}
-            <div className="rounded-[1.5rem] bg-surface p-6 sm:p-7 ring-1 ring-border space-y-4">
+            <div className="rounded-[1.5rem] bg-surface p-6 sm:p-7 space-y-4">
               <div className="flex items-center gap-2 text-accent">
                 <Trophy size={18} weight="regular" />
                 <span className="eyebrow-mono text-accent">{t(uiCopy.about.awardsLabel)}</span>
@@ -200,7 +200,7 @@ export default function AboutPage() {
             </div>
 
             {/* Certifications */}
-            <div className="rounded-[1.5rem] bg-surface p-6 sm:p-7 ring-1 ring-border space-y-4">
+            <div className="rounded-[1.5rem] bg-surface p-6 sm:p-7 space-y-4">
               <div className="flex items-center gap-2 text-accent">
                 <Certificate size={18} weight="regular" />
                 <span className="eyebrow-mono text-accent">{t(uiCopy.about.certsLabel)}</span>
@@ -216,7 +216,7 @@ export default function AboutPage() {
             </div>
 
             {/* Education & Languages */}
-            <div className="rounded-[1.5rem] bg-surface p-6 sm:p-7 ring-1 ring-border space-y-5">
+            <div className="rounded-[1.5rem] bg-surface p-6 sm:p-7 space-y-5">
               <div className="flex items-center gap-2 text-accent">
                 <GraduationCap size={18} weight="regular" />
                 <span className="eyebrow-mono text-accent">{t(uiCopy.about.educationLabel)}</span>
@@ -241,7 +241,7 @@ export default function AboutPage() {
           </div>
 
           {/* Bottom Contact Prompt */}
-          <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[1.75rem] bg-surface p-8 ring-1 ring-border">
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[1.75rem] bg-surface p-8">
             <div>
               <p className="font-display text-2xl font-medium tracking-[-0.02em] text-foreground">
                 {t(uiCopy.sections.closingTitle)}
